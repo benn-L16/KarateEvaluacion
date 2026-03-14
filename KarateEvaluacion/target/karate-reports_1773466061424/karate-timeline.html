@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"main","id":1}];
+var items = [{"id":1,"group":1,"content":"src\/test\/resources\/mascota\/crud-mascota[1.1:38]","start":1773466021768,"end":1773466023289,"title":"src\/test\/resources\/mascota\/crud-mascota[1.1:38] 22:27:01.768-22:27:03.289 Creación de Mascota mediante POST"},{"id":2,"group":1,"content":"src\/test\/resources\/mascota\/crud-mascota[1.2:39]","start":1773466023295,"end":1773466023612,"title":"src\/test\/resources\/mascota\/crud-mascota[1.2:39] 22:27:03.295-22:27:03.612 Creación de Mascota mediante POST"},{"id":3,"group":1,"content":"src\/test\/resources\/mascota\/crud-mascota[2.1:48]","start":1773466023616,"end":1773466023929,"title":"src\/test\/resources\/mascota\/crud-mascota[2.1:48] 22:27:03.616-22:27:03.929 Consultar Mascota"},{"id":4,"group":1,"content":"src\/test\/resources\/mascota\/crud-mascota[2.2:49]","start":1773466023934,"end":1773466024237,"title":"src\/test\/resources\/mascota\/crud-mascota[2.2:49] 22:27:03.934-22:27:04.237 Consultar Mascota"},{"id":5,"group":1,"content":"src\/test\/resources\/mascota\/crud-mascota[3:52]","start":1773466024241,"end":1773466024973,"title":"src\/test\/resources\/mascota\/crud-mascota[3:52] 22:27:04.241-22:27:04.973 Consultar todas las Mascotas por status"},{"id":6,"group":1,"content":"src\/test\/resources\/mascota\/crud-mascota[4:61]","start":1773466024978,"end":1773466025282,"title":"src\/test\/resources\/mascota\/crud-mascota[4:61] 22:27:04.978-22:27:05.282 Actualizar mascota"},{"id":7,"group":1,"content":"src\/test\/resources\/mascota\/crud-mascota[5.1:83]","start":1773466025287,"end":1773466025888,"title":"src\/test\/resources\/mascota\/crud-mascota[5.1:83] 22:27:05.287-22:27:05.888 Eliminar mascota existente"},{"id":8,"group":1,"content":"src\/test\/resources\/mascota\/crud-mascota[5.2:84]","start":1773466025891,"end":1773466026501,"title":"src\/test\/resources\/mascota\/crud-mascota[5.2:84] 22:27:05.891-22:27:06.501 Eliminar mascota existente"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>

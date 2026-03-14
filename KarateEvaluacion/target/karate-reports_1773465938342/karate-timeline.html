@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"main","id":1}];
+var items = [{"id":1,"group":1,"content":"src\/test\/resources\/Autenticacion\/user[1.1:19]","start":1773442350740,"end":1773442351891,"title":"src\/test\/resources\/Autenticacion\/user[1.1:19] 15:52:30.740-15:52:31.891 Crear Usuario"},{"id":2,"group":1,"content":"src\/test\/resources\/Autenticacion\/user[1.2:19]","start":1773442351894,"end":1773442352305,"title":"src\/test\/resources\/Autenticacion\/user[1.2:19] 15:52:31.894-15:52:32.305 Crear Usuario"},{"id":3,"group":1,"content":"src\/test\/resources\/Autenticacion\/user[1.3:19]","start":1773442352311,"end":1773442352720,"title":"src\/test\/resources\/Autenticacion\/user[1.3:19] 15:52:32.311-15:52:32.720 Crear Usuario"},{"id":4,"group":1,"content":"src\/test\/resources\/Autenticacion\/user[1.4:19]","start":1773442352736,"end":1773442353138,"title":"src\/test\/resources\/Autenticacion\/user[1.4:19] 15:52:32.736-15:52:33.138 Crear Usuario"},{"id":5,"group":1,"content":"src\/test\/resources\/Autenticacion\/user[1.5:19]","start":1773442353144,"end":1773442353541,"title":"src\/test\/resources\/Autenticacion\/user[1.5:19] 15:52:33.144-15:52:33.541 Crear Usuario"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>

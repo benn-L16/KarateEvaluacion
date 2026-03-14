@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"main","id":1}];
+var items = [{"id":1,"group":1,"content":"src\/test\/resources\/mascota\/crud-mascota[1.1:20]","start":1773299725139,"end":1773299725833,"title":"src\/test\/resources\/mascota\/crud-mascota[1.1:20] 00:15:25.139-00:15:25.833 Creación de Mascota mediante POST","className":"failed"},{"id":2,"group":1,"content":"src\/test\/resources\/mascota\/crud-mascota[1.2:21]","start":1773299725850,"end":1773299725865,"title":"src\/test\/resources\/mascota\/crud-mascota[1.2:21] 00:15:25.850-00:15:25.865 Creación de Mascota mediante POST","className":"failed"},{"id":3,"group":1,"content":"src\/test\/resources\/mascota\/crud-mascota[2.1:30]","start":1773299725871,"end":1773299725870,"title":"src\/test\/resources\/mascota\/crud-mascota[2.1:30] 00:15:25.871-00:15:25.870 Consultar Mascota","className":"failed"},{"id":4,"group":1,"content":"src\/test\/resources\/mascota\/crud-mascota[2.2:31]","start":1773299725871,"end":1773299725870,"title":"src\/test\/resources\/mascota\/crud-mascota[2.2:31] 00:15:25.871-00:15:25.870 Consultar Mascota","className":"failed"},{"id":5,"group":1,"content":"src\/test\/resources\/mascota\/crud-mascota[3:34]","start":1773299725886,"end":1773299725888,"title":"src\/test\/resources\/mascota\/crud-mascota[3:34] 00:15:25.886-00:15:25.888 Consultar todas las Mascotas por status","className":"failed"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>
